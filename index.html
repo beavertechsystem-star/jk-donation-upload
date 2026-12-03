@@ -24,7 +24,7 @@
     const $=id=>document.getElementById(id), file=$('file');
     file.addEventListener('change',()=>{$('fileName').textContent=file.files[0]?file.files[0].name:'尚未選擇檔案'});
     $('clear').onclick=()=>{ $('form').reset(); $('fileName').textContent='尚未選擇檔案'; };
-    const UPLOAD_API='https://script.google.com/macros/s/AKfycbzsRhm4YKFZIbhdk51UzmLrC8AZ1Yt5fLQPzWfLihzG/exec';
+    const UPLOAD_API='https://script.google.com/macros/s/AKfycbync3H0XMbD_MlxMQcnEXVPyRibUyBpFQ1-jN1ksD2GgGWvI4KHaTvI5VkSHLK8EoUvaA/exec';
     $('form').addEventListener('submit',async e=>{e.preventDefault(); document.querySelectorAll('.error').forEach(x=>x.textContent=''); let ok=true, n=$('name').value.trim(), a=Number($('amount').value), p=$('phone').value.trim(); if(!n){$('nameErr').textContent='請填寫捐款人姓名';ok=false} if(a<4000){$('amountErr').textContent='捐款金額需至少 4,000 元';ok=false} if(!p){$('phoneErr').textContent='請填寫聯絡電話';ok=false} if(!file.files[0]){$('fileErr').textContent='請選擇圖片檔';ok=false} if(!ok)return; const f=file.files[0]; if(!f.type.startsWith('image/')){$('fileErr').textContent='請上傳一般圖片檔';return} const reader=new FileReader(); reader.onload=async()=>{ $('form').style.display='none'; $('success').style.display='block'; $('summary').textContent='資料上傳中，請稍候…'; try{await fetch(UPLOAD_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({donorName:n,amount:a,phone:p,originalName:f.name,mimeType:f.type,base64:reader.result})}); $('summary').textContent=`已送出 ${n} 的資料，金額 NT$${a.toLocaleString()}。檔案正在寫入指定資料夾。`; }catch(err){$('form').style.display='block';$('success').style.display='none';$('fileErr').textContent='上傳失敗，請稍後再試。';}}; reader.readAsDataURL(f);});
   </script>
 </body></html>
